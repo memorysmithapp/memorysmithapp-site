@@ -16,7 +16,7 @@ Claims carry their status when it is not obvious: *observed* (seen in this repos
 
 *Instruction: what the current version delivers, and what it deliberately does not.*
 
-The website is one page, in Brazilian Portuguese, that presents the product: what a notebook does, how the guidance and the folders steer the AI, the models, how to connect an AI client, and the frequent questions. Its sign-in and subscription calls lead to the product at `memorysmith.app`, and its footer shows the version it serves. It answers at `www.memorysmith.app`. It is dark only, and it has no theme toggle, no accessibility panel beyond what the browser and the operating system provide, no contact section and no sign-in page of its own.
+The website is one page, in Brazilian Portuguese, that presents the product: the problem it solves, how the guidance and the folders steer the AI, what a notebook does, who it is for, that the notes stay the person's own, how to connect an AI client, and the frequent questions. Its sign-in call and its calls to action, which announce the product as coming soon, lead to the product at `memorysmith.app`, and its footer shows the version it serves. It answers at `www.memorysmith.app`. It is dark only, and it has no theme toggle, no accessibility panel beyond what the browser and the operating system provide, no contact section and no sign-in page of its own.
 
 ## 4. Principles
 

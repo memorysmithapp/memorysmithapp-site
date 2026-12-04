@@ -44,10 +44,10 @@ Each fact has one home ([`AGENTS.md` §3](../AGENTS.md#3-writing-map)): an invar
 | `memorysmithapp-site-frontend/public/` | The MemorySmith symbol and its icons, copied from `memorysmithapp-frontend`, served under their own names |
 | `memorysmithapp-site-frontend/src/runtime-config.ts` | Reads and validates `/config.json`, never from the cache |
 | `memorysmithapp-site-frontend/src/version.ts` | Writes the version `/config.json` names into the footer |
-| `memorysmithapp-site-frontend/src/main.js` | The interactive moments of the page: the hero's scenes, the capabilities tabs, the connect guides, the carousel of models and the questions |
-| `memorysmithapp-site-frontend/src/background.js` | The 3D background: the brand symbol in particles, drawn still when less motion is asked for |
+| `memorysmithapp-site-frontend/src/main.js` | The interactive moments of the page: the problem revealed word by word, the scroll story of how it works (on a phone, a card per step), the glow of the capabilities under the pointer, the segmented controls, and the connect guides with their copy button |
+| `memorysmithapp-site-frontend/src/background.js` | The 3D background: the brand symbol in particles, formed at the hero and at the close and scattered into grain between them, quieter behind the text, drawn still when less motion is asked for |
 | `memorysmithapp-site-frontend/src/style.css` | The tokens of the brand, dark only, and the layout of the page |
-| `memorysmithapp-site-frontend/src/assets/` | The logo and the pictures of the models, hashed into `assets/` by the build |
+| `memorysmithapp-site-frontend/src/assets/` | The logo, hashed into `assets/` by the build |
 | `memorysmithapp-site-frontend/src/*.test.ts` | Tests of the configuration and of the version in the footer, on `vitest` |
 | `memorysmithapp-site-infra/` | The CDK app of the website, `@memorysmithapp/site-infra`, private and with no `version` of its own (INV-01); its scripts are `typecheck`, `synth` and `test`, and a deploy calls the CDK through `pnpm exec`, since `pnpm deploy` is pnpm's own command |
 | `memorysmithapp-site-infra/cdk.json` | How the CDK runs the app, its feature flags, the account, region, domain name and zone of `production`, and the repository and OIDC subject that may deliver |
