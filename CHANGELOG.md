@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The website is redesigned from scratch, keeping the MemorySmith symbol and its particle effect (#27). Its sections tell one story: the hero, the problem revealed word by word, how it works in four steps followed by a product window on a desktop and a card per step on a phone, a bento of six capabilities, who it is for, the Visual and Markdown views of a note, the connect guides, the questions and the close (#28).
+- The 3D background forms the symbol only at the hero and at the close and scatters it into grain over the whole page between them, on a damped spring driven by the scroll; the grain drifts with the pointer, the symbol turns slightly, its particles are crisp on a phone and on a desktop, and the grain fades behind the text that sits on it (#29).
+- Text reads over the background: cards are frosted, the background is a lighter navy, the secondary text is lighter, text on the background carries a soft halo, and the problem paragraph is smaller (#30).
+- On a phone the page feels native: hover only where a fine pointer exists, no tap highlight, controls that do not select text, a card per step instead of a sticky window, and calls and tabs that fill the width (#31).
+- The Drive tile shows file cards with thumbnails, the text-glyph icons are line icons, and the calls to action say "Em breve" instead of "Assinar" (#32).
+
+### Removed
+
+- The hero's carousel, and the section of models with its carousel and pictures (#28).
+
 ## [0.3.2] - 2026-11-24
 
 ### Changed
