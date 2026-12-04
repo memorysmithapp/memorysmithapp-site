@@ -147,8 +147,7 @@ main section, .how > .wrap, .who > .wrap { position: relative; }
 /* Big enough to be the moment, small enough to read as a paragraph. */
 .reveal-text { font: 500 clamp(1.3rem, 2.5vw, 2.1rem)/1.38 var(--display); letter-spacing: -0.02em; text-wrap: pretty; max-width: 34ch; }
 .reveal-text strong { font-weight: 600; }
-.js .reveal-text .w { opacity: .16; transition: opacity .25s linear; }
-.js .reveal-text .w.on { opacity: 1; }
+.js .reveal-text .w { opacity: var(--o, .16); transition: opacity .12s linear; }
 .js .reveal-text strong .w.on { color: transparent; background: linear-gradient(95deg, var(--blue), #9d8cff 50%, var(--orange)); -webkit-background-clip: text; background-clip: text; }
 
 /* ---------- 3. how it works: the app stays, the steps scroll past ---------- */

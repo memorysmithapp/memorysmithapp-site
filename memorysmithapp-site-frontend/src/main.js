@@ -72,12 +72,18 @@
     function frame() {
       queued = false;
       var r = p.getBoundingClientRect(), vh = window.innerHeight;
-      // From the paragraph's top at 85% of the screen to its bottom at 55%.
-      var prog = (vh * 0.85 - r.top) / (r.height + vh * 0.3);
-      var n = Math.round(Math.min(1, Math.max(0, prog)) * words.length);
-      if (n === lit) return;
-      words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
-      lit = n;
+      // It starts as the paragraph enters and is whole by the time it reaches
+      // the middle of the screen, where the eye already is: never behind the reader.
+      var prog = (vh * 0.92 - r.top) / (r.height * 0.5 + vh * 0.32);
+      var f = Math.min(1, Math.max(0, prog)) * (words.length + 3);
+      if (Math.abs(f - lit) < 0.01) return;
+      lit = f;
+      // A soft front a few words wide, instead of one word switching at a time.
+      words.forEach(function (w, i) {
+        var o = Math.min(1, Math.max(0, (f - i) / 3));
+        w.style.setProperty('--o', (0.16 + 0.84 * o).toFixed(3));
+        w.classList.toggle('on', o > 0.6);
+      });
     }
     window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
     frame();
