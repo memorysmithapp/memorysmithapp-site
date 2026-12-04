@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 ### Changed
 
 - The website is redesigned from scratch, keeping the MemorySmith symbol and its particle effect (#27). Its sections tell one story: the hero, the problem revealed word by word, how it works in four steps followed by a product window on a desktop and a card per step on a phone, a bento of six capabilities, who it is for, the Visual and Markdown views of a note, the connect guides, the questions and the close (#28).
@@ -70,7 +72,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The workflow *Quality* also type-checks, tests and builds the website and its infrastructure (#8).
 - The repository adopts `memorysmithapp-template` v0.5.1: `AGENTS.md`, `README.md` and `package.json` name `memorysmithapp-site`; `docs/PRD.md` and `docs/ARCHITECTURE.md` keep their skeletons and the description of the parts kept; the version restarts at `0.1.0` and the changelog names this repository (#2).
 
-[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.2...HEAD
+[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.2.0...v0.3.0
