@@ -8,10 +8,10 @@
  * a run of THIS repository in its GitHub environment `production`: a branch, a
  * pull request, a fork or another repository never matches.
  *
- * The account has one OIDC provider per issuer, and the application's stack
- * `MemorysmithGithubDelivery` declares it; this stack only trusts it. It is
- * deployed once, by hand, from a workstation with administrator credentials,
- * and never by a delivery, so no run can change what it may do:
+ * The website lives in an account of its own (#34), and this stack declares the
+ * account's GitHub OIDC provider (an account has one per issuer) with the role.
+ * It is deployed once, by hand, from a workstation with administrator
+ * credentials, and never by a delivery, so no run can change what it may do:
  *
  *   pnpm -C memorysmithapp-site-infra exec cdk deploy MemorysmithSiteGithubDelivery
  *
@@ -20,8 +20,8 @@
  *
  * What the role may do is what a delivery does: assume the roles `cdk
  * bootstrap` created, which deploy. Those roles can change anything in the
- * account, so what keeps a branch away from production is who may assume this
- * one.
+ * website's account and nothing in another, so what keeps a branch away from
+ * production is who may assume this one.
  */
 
 import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib';
@@ -40,17 +40,16 @@ export class GithubDeliveryStack extends Stack {
     super(scope, id, props);
     const { environment } = props;
 
-    const provider = iam.OpenIdConnectProvider.fromOpenIdConnectProviderArn(
-      this,
-      'GithubProvider',
-      `arn:${this.partition}:iam::${this.account}:oidc-provider/${GITHUB_ISSUER}`,
-    );
+    const provider = new iam.OidcProviderNative(this, 'GithubProvider', {
+      url: `https://${GITHUB_ISSUER}`,
+      clientIds: ['sts.amazonaws.com'],
+    });
 
     this.role = new iam.Role(this, 'ProductionRole', {
       roleName: 'memorysmith-site-github',
       description: `Assumed by GitHub Actions of ${environment.repository} in its production environment.`,
       maxSessionDuration: Duration.hours(1),
-      assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
+      assumedBy: new iam.WebIdentityPrincipal(provider.oidcProviderArn, {
         StringEquals: {
           [`${GITHUB_ISSUER}:aud`]: 'sts.amazonaws.com',
           // The repository AND the GitHub environment.

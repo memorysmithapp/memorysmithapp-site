@@ -25,9 +25,22 @@ describe('the role that delivers the website', () => {
     });
   });
 
-  it("trusts the account's existing provider, and creates none", () => {
-    delivery.resourceCountIs('AWS::IAM::OIDCProvider', 0);
+  it("declares the account's GitHub OIDC provider, natively, and trusts it (#34)", () => {
+    delivery.resourceCountIs('AWS::IAM::OIDCProvider', 1);
     delivery.resourceCountIs('Custom::AWSCDKOpenIdConnectProvider', 0);
+    delivery.hasResourceProperties('AWS::IAM::OIDCProvider', {
+      Url: 'https://token.actions.githubusercontent.com',
+      ClientIdList: ['sts.amazonaws.com'],
+    });
+    delivery.hasResourceProperties('AWS::IAM::Role', {
+      AssumeRolePolicyDocument: {
+        Statement: [
+          Match.objectLike({
+            Principal: { Federated: { Ref: Match.stringLikeRegexp('^GithubProvider') } },
+          }),
+        ],
+      },
+    });
   });
 
   it('may only assume the roles cdk bootstrap created', () => {
@@ -37,7 +50,7 @@ describe('the role that delivers the website', () => {
       {
         Effect: 'Allow',
         Action: 'sts:AssumeRole',
-        Resource: 'arn:aws:iam::364362227104:role/cdk-hnb659fds-*',
+        Resource: 'arn:aws:iam::063154399596:role/cdk-hnb659fds-*',
       },
     ]);
   });

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The website lives in an AWS account of its own, `063154399596`, in the organization that gives each workload and environment an account, instead of the application's production account (memorysmithapp/memorysmithapp#674). It answers from a zone of its own, `www.memorysmith.app`, created by hand in that account and delegated from `memorysmith.app`, and writes nothing in a zone of the application. `MemorysmithSiteGithubDelivery` declares the account's GitHub OIDC provider with the delivery role, instead of trusting the application's, and the role deploys through the account's own bootstrap. `ARCHITECTURE.md` says which account the website lives in and how it is brought up, in ADR-004 (#34).
+
 ## [0.4.0] - 2026-12-04
 
 ### Changed
