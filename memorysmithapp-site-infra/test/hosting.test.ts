@@ -61,12 +61,12 @@ describe('the hosting of the website', () => {
     });
   });
 
-  it('answers on www.memorysmith.app, with a certificate of its own validated in the zone (#4)', () => {
+  it('answers on www.memorysmith.app, with a certificate of its own validated in its own zone (#4, #34)', () => {
     hosting.hasResourceProperties('AWS::CertificateManager::Certificate', {
       DomainName: 'www.memorysmith.app',
       ValidationMethod: 'DNS',
       DomainValidationOptions: [
-        { DomainName: 'www.memorysmith.app', HostedZoneId: 'Z1003210YHFJUFXNHOVX' },
+        { DomainName: 'www.memorysmith.app', HostedZoneId: 'Z06807423GKK4RUQKRGNW' },
       ],
     });
     hosting.hasResourceProperties('AWS::CloudFront::Distribution', {
@@ -77,12 +77,12 @@ describe('the hosting of the website', () => {
     });
   });
 
-  it('writes its A and AAAA records in the zone of the application, and nothing at the apex', () => {
+  it('writes its A and AAAA records at the apex of its own zone, and nothing else (#34)', () => {
     for (const type of ['A', 'AAAA']) {
       hosting.hasResourceProperties('AWS::Route53::RecordSet', {
         Name: 'www.memorysmith.app.',
         Type: type,
-        HostedZoneId: 'Z1003210YHFJUFXNHOVX',
+        HostedZoneId: 'Z06807423GKK4RUQKRGNW',
         AliasTarget: Match.objectLike({
           DNSName: { 'Fn::GetAtt': [Match.stringLikeRegexp('^Distribution'), 'DomainName'] },
         }),

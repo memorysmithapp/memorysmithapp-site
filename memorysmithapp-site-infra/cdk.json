@@ -7,11 +7,11 @@
     "@aws-cdk/core:enablePartitionLiterals": true,
     "@aws-cdk/core:defaultCrossStackReferences": "strong",
     "production": {
-      "account": "364362227104",
+      "account": "063154399596",
       "region": "us-east-1",
       "domainName": "www.memorysmith.app",
-      "hostedZoneName": "memorysmith.app",
-      "hostedZoneId": "Z1003210YHFJUFXNHOVX"
+      "hostedZoneName": "www.memorysmith.app",
+      "hostedZoneId": "Z06807423GKK4RUQKRGNW"
     },
     "repository": "memorysmithapp/memorysmithapp-site",
     "repositorySubject": "repo:memorysmithapp@311768902/memorysmithapp-site@1465855023"

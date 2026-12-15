@@ -3,7 +3,7 @@
  *
  * The account and the region are read from cdk.json and never from the
  * credentials, so the CDK refuses to deploy into any account but the one named
- * there: the application's, in the same region as the application.
+ * there: the website's own, in the same region as the application (#34).
  */
 
 export interface ContextReader {
@@ -16,7 +16,7 @@ export interface SiteEnvironment {
   readonly region: string;
   /** Where the website answers. */
   readonly domainName: string;
-  /** The zone the name is written in: the application's, which the website writes a record of its own in. */
+  /** The zone the name is written in: the website's own, created by hand in its account and delegated from the application's. */
   readonly hostedZoneName: string;
   readonly hostedZoneId: string;
   /** `owner/name`: the one repository whose runs may deliver. */

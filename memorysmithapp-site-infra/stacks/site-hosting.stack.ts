@@ -6,8 +6,9 @@
  * The bucket is private: only the distribution reads it. The distribution
  * answers on `www.memorysmith.app`, which the application let go of in its
  * v0.21.0 (#4), with a certificate of its own: CloudFront requires it in
- * us-east-1, where the website already is. Its records are written in the
- * application's zone, as records of this stack.
+ * us-east-1, where the website already is. Its records are written at the apex
+ * of the website's own zone, `www.memorysmith.app`, which the application's
+ * zone delegates to (#34), as records of this stack.
  */
 
 import { CfnOutput, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
