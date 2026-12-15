@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
 ### Changed
 
 - The website lives in an AWS account of its own, `063154399596`, in the organization that gives each workload and environment an account, instead of the application's production account (memorysmithapp/memorysmithapp#674). It answers from a zone of its own, `www.memorysmith.app`, created by hand in that account and delegated from `memorysmith.app`, and writes nothing in a zone of the application. `MemorysmithSiteGithubDelivery` declares the account's GitHub OIDC provider with the delivery role, instead of trusting the application's, and the role deploys through the account's own bootstrap. `ARCHITECTURE.md` says which account the website lives in and how it is brought up, in ADR-004 (#34).
@@ -76,7 +78,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The workflow *Quality* also type-checks, tests and builds the website and its infrastructure (#8).
 - The repository adopts `memorysmithapp-template` v0.5.1: `AGENTS.md`, `README.md` and `package.json` name `memorysmithapp-site`; `docs/PRD.md` and `docs/ARCHITECTURE.md` keep their skeletons and the description of the parts kept; the version restarts at `0.1.0` and the changelog names this repository (#2).
 
-[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.4.0...HEAD
+[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.0...v0.3.1
