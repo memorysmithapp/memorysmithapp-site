@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `SDLC.md` §2.1, §4, §5 and §9, `AGENTS.md` §4 and `ARCHITECTURE.md` §4: a security finding is a draft private Security Advisory, never an issue, a pull request, a commit message or a document, as MemorySmith's own `SDLC.md` §2.1 says (#36). A vulnerability of a dependency that `pnpm audit` reports is one too, one advisory per dependency to bring up. It enters a cycle by the owner's go-ahead written in it and by its GHSA identifier in the description of the version's milestone; its fix lands on that milestone's release branch, under `Security`, citing neither an issue nor the advisory; and it is closed, not published, once the version that carries the fix is released, which delivers it to production.
+- `scripts/setup-repo.sh` turns private vulnerability reporting on, and reports it already in place when it is; run here, it turned the reporting on (#36). `README.md`, `ARCHITECTURE.md` §4 and `AGENTS.md` §6 list it among the settings the script applies.
+
 ## [0.5.0] - 2026-12-14
 
 ### Changed
