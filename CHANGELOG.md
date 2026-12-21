@@ -6,8 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
+### Added
+
+- The website publishes the privacy policy and the terms of use of MemorySmith, in pt-BR at `/pt/privacy` and `/pt/terms` and in en-US at `/en/privacy` and `/en/terms`, linked from the footer of every page (RN-SITE-002, #38). The policy says, under the LGPD, who the controller is and how to reach them at `privacy@memorysmith.app`, which personal data the product keeps, why, for how long, with whom it is shared and how a person exercises their rights, and commits that MemorySmith keeps no personal data a person cannot see, but for technical operation records holding internal identifiers only, deleted after 30 days. The footer says `Version` on a page in English.
+
 ### Changed
 
+- A path with no extension is answered with the `index.html` of its folder, so each page has an address of its own, and an address the website does not hold answers the home page with a `404` instead of a `200` (#38). `ARCHITECTURE.md` records why in ADR-005.
 - `SDLC.md` §2.1, §4, §5 and §9, `AGENTS.md` §4 and `ARCHITECTURE.md` §4: a security finding is a draft private Security Advisory, never an issue, a pull request, a commit message or a document, as MemorySmith's own `SDLC.md` §2.1 says (#36). A vulnerability of a dependency that `pnpm audit` reports is one too, one advisory per dependency to bring up. It enters a cycle by the owner's go-ahead written in it and by its GHSA identifier in the description of the version's milestone; its fix lands on that milestone's release branch, under `Security`, citing neither an issue nor the advisory; and it is closed, not published, once the version that carries the fix is released, which delivers it to production.
 - `scripts/setup-repo.sh` turns private vulnerability reporting on, and reports it already in place when it is; run here, it turned the reporting on (#36). `README.md`, `ARCHITECTURE.md` §4 and `AGENTS.md` §6 list it among the settings the script applies.
 
@@ -83,7 +90,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The workflow *Quality* also type-checks, tests and builds the website and its infrastructure (#8).
 - The repository adopts `memorysmithapp-template` v0.5.1: `AGENTS.md`, `README.md` and `package.json` name `memorysmithapp-site`; `docs/PRD.md` and `docs/ARCHITECTURE.md` keep their skeletons and the description of the parts kept; the version restarts at `0.1.0` and the changelog names this repository (#2).
 
-[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.1...v0.3.2

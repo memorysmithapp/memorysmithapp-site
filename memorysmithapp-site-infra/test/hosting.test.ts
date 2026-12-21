@@ -1,5 +1,6 @@
 import { Match } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
+import { PAGE_REWRITE } from '../stacks/site-hosting.stack.js';
 import { synth } from './stacks.js';
 
 describe('the hosting of the website', () => {
@@ -57,6 +58,34 @@ describe('the hosting of the website', () => {
           Compress: true,
           FunctionAssociations: [Match.objectLike({ EventType: 'viewer-request' })],
         }),
+      }),
+    });
+  });
+
+  it('answers a page with the index.html of its folder, and a file as it is (RN-SITE-002)', () => {
+    const handler = new Function(`${PAGE_REWRITE}; return handler;`)() as (event: {
+      request: { uri: string };
+    }) => { uri: string };
+    const served = (uri: string) => handler({ request: { uri } }).uri;
+    expect(served('/')).toBe('/index.html');
+    expect(served('/pt/privacy')).toBe('/pt/privacy/index.html');
+    expect(served('/pt/privacy/')).toBe('/pt/privacy/index.html');
+    expect(served('/en/terms')).toBe('/en/terms/index.html');
+    expect(served('/config.json')).toBe('/config.json');
+    expect(served('/assets/version-abc.js')).toBe('/assets/version-abc.js');
+    hosting.hasResourceProperties('AWS::CloudFront::Function', {
+      FunctionCode: Match.stringLikeRegexp("/index\\.html'"),
+    });
+  });
+
+  it('answers an address it does not hold with the home page and a 404', () => {
+    const notFound = { ResponseCode: 404, ResponsePagePath: '/index.html', ErrorCachingMinTTL: 60 };
+    hosting.hasResourceProperties('AWS::CloudFront::Distribution', {
+      DistributionConfig: Match.objectLike({
+        CustomErrorResponses: [
+          { ErrorCode: 403, ...notFound },
+          { ErrorCode: 404, ...notFound },
+        ],
       }),
     });
   });

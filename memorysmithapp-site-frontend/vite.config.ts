@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 
 /**
@@ -30,6 +31,27 @@ function localRuntimeConfig(): Plugin {
   };
 }
 
+/**
+ * The pages of the build, each an entry document served at its own address:
+ * the home page at `/`, and the privacy policy and the terms of use in pt-BR
+ * under `/pt/` and in en-US under `/en/` (RN-SITE-002). CloudFront answers a
+ * path with no extension with the `index.html` of its folder.
+ */
+export const PAGES: Readonly<Record<string, string>> = {
+  home: 'index.html',
+  'pt-privacy': 'pt/privacy/index.html',
+  'pt-terms': 'pt/terms/index.html',
+  'en-privacy': 'en/privacy/index.html',
+  'en-terms': 'en/terms/index.html',
+};
+
 export default defineConfig({
   plugins: [localRuntimeConfig()],
+  build: {
+    rollupOptions: {
+      input: Object.fromEntries(
+        Object.entries(PAGES).map(([name, page]) => [name, fileURLToPath(new URL(page, import.meta.url))]),
+      ),
+    },
+  },
 });

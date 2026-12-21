@@ -11,7 +11,7 @@
  * zone delegates to (#34), as records of this stack.
  */
 
-import { CfnOutput, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import {
   AllowedMethods,
   Distribution,
@@ -30,6 +30,21 @@ import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets';
 import { BlockPublicAccess, Bucket, BucketEncryption } from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
 import { autoDeleteLogGroup } from '../constructs/log-groups.js';
+
+/**
+ * The viewer-request function of the distribution. A path with no extension is
+ * a page, answered with the `index.html` of its folder: `/` with the home page,
+ * `/pt/privacy` and `/pt/privacy/` with `/pt/privacy/index.html` (RN-SITE-002),
+ * without turning the bucket into a website endpoint. A path with an extension
+ * is a file, served as it is.
+ */
+export const PAGE_REWRITE = `
+function handler(event) {
+  var request = event.request;
+  if (request.uri.indexOf('.') === -1) request.uri = request.uri.replace(/\\/+$/, '') + '/index.html';
+  return request;
+}
+`;
 
 export interface SiteHostingStackProps extends StackProps {
   readonly domainName: string;
@@ -63,20 +78,18 @@ export class SiteHostingStack extends Stack {
     });
     autoDeleteLogGroup(this, bucket);
 
-    /**
-     * A path with no extension is a page of the single-page app, and is
-     * answered with index.html, so a deep link keeps working on a hard refresh
-     * without turning the bucket into a website endpoint.
-     */
     const rewrite = new CloudFrontFunction(this, 'SpaRewrite', {
-      code: FunctionCode.fromInline(`
-function handler(event) {
-  var request = event.request;
-  if (!request.uri.includes('.')) request.uri = '/index.html';
-  return request;
-}
-`),
+      code: FunctionCode.fromInline(PAGE_REWRITE),
     });
+
+    /**
+     * A page or a file the bucket does not hold: S3 answers 403 to the
+     * distribution, since it may not list the bucket, and 404 were it allowed
+     * to. Either is answered with the home page and a 404, so a visitor on a
+     * wrong address still finds the website, and a crawler learns the address
+     * is not a page.
+     */
+    const notFound = { responseHttpStatus: 404, responsePagePath: '/index.html', ttl: Duration.seconds(60) };
 
     const distribution = new Distribution(this, 'Distribution', {
       comment: 'The website of MemorySmith',
@@ -89,6 +102,10 @@ function handler(event) {
         functionAssociations: [{ function: rewrite, eventType: FunctionEventType.VIEWER_REQUEST }],
       },
       defaultRootObject: 'index.html',
+      errorResponses: [
+        { httpStatus: 403, ...notFound },
+        { httpStatus: 404, ...notFound },
+      ],
       domainNames: [props.domainName],
       certificate,
       httpVersion: HttpVersion.HTTP2_AND_3,

@@ -74,12 +74,12 @@ Each command with the directory it runs in, what it does, and the date somebody 
 | Command | Run in | What it does | Last verified |
 |---|---|---|---|
 | `scripts/setup-repo.sh <owner>/<repo> "<description>" <topic>[,<topic>...]` | The root | Applies the description, topics, merge options, wiki and discussions off, private vulnerability reporting on, the ruleset `main`, write for the teams `maintainers` and `contributors`, and the branch protection of `main`; idempotent | 2026-12-16, against this repository: the first run turned private vulnerability reporting on and found everything else in place, and a second run changed nothing (#36) |
-| `pnpm run quality` | The root | Runs the checks of the workflow *Quality* ([SDLC §8](docs/SDLC.md#8-tests-and-review)); exit 1 and the failing lines when one fails | 2026-11-20 |
-| `pnpm test` | The root | Runs the tests of the checks, each against a deliberate violation | 2026-11-20 |
-| `pnpm typecheck` | The root, after `pnpm install` | Type-checks both packages | 2026-11-20 |
-| `pnpm test:packages` | The root, after `pnpm install` | Runs the tests of both packages | 2026-11-20 |
-| `pnpm -C memorysmithapp-site-frontend build` | The root | Builds the website into `memorysmithapp-site-frontend/dist/` | 2026-11-20 |
-| `pnpm -C memorysmithapp-site-infra synth` | The root | Synthesizes the three stacks, with no AWS credentials, into `memorysmithapp-site-infra/cdk.out/` | 2026-11-20 |
+| `pnpm run quality` | The root | Runs the checks of the workflow *Quality* ([SDLC §8](docs/SDLC.md#8-tests-and-review)); exit 1 and the failing lines when one fails | 2026-12-21 |
+| `pnpm test` | The root | Runs the tests of the checks, each against a deliberate violation | 2026-12-21 |
+| `pnpm typecheck` | The root, after `pnpm install` | Type-checks both packages | 2026-12-21 |
+| `pnpm test:packages` | The root, after `pnpm install` | Runs the tests of both packages | 2026-12-21 |
+| `pnpm -C memorysmithapp-site-frontend build` | The root | Builds the website into `memorysmithapp-site-frontend/dist/` | 2026-12-21 |
+| `pnpm -C memorysmithapp-site-infra synth` | The root | Synthesizes the three stacks, with no AWS credentials, into `memorysmithapp-site-infra/cdk.out/` | 2026-12-21 |
 | `AWS_PROFILE=<profile> pnpm -C memorysmithapp-site-infra exec cdk bootstrap aws://063154399596/us-east-1` | The root | Bootstraps the website's account with the default qualifier, once, by hand | 2026-12-14 |
 | `AWS_PROFILE=<profile> pnpm -C memorysmithapp-site-infra exec cdk deploy MemorysmithSiteGithubDelivery` | The root | Creates or updates the account's GitHub OIDC provider and the delivery role, once, by hand; never `pnpm deploy`, which is pnpm's own command | 2026-12-14, in the website's own account (#34) |
 
