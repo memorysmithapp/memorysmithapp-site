@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
 ### Added
 
 - The website publishes the privacy policy and the terms of use of MemorySmith, in pt-BR at `/pt/privacy` and `/pt/terms` and in en-US at `/en/privacy` and `/en/terms`, linked from the footer of every page (RN-SITE-002, #38). The policy says, under the LGPD, who the controller is and how to reach them at `privacy@memorysmith.app`, which personal data the product keeps, why, for how long, with whom it is shared and how a person exercises their rights, and commits that MemorySmith keeps no personal data a person cannot see, but for technical operation records holding internal identifiers only, deleted after 30 days. The footer says `Version` on a page in English.
@@ -88,7 +90,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The workflow *Quality* also type-checks, tests and builds the website and its infrastructure (#8).
 - The repository adopts `memorysmithapp-template` v0.5.1: `AGENTS.md`, `README.md` and `package.json` name `memorysmithapp-site`; `docs/PRD.md` and `docs/ARCHITECTURE.md` keep their skeletons and the description of the parts kept; the version restarts at `0.1.0` and the changelog names this repository (#2).
 
-[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/memorysmithapp/memorysmithapp-site/compare/v0.3.1...v0.3.2
